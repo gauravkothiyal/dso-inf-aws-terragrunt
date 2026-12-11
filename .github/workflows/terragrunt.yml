@@ -1,23 +1,14 @@
----
+# Copy to .github/workflows/terragrunt.yml in the infra repo.
 name: terragrunt
 
 on:
   pull_request:
-    paths: ["aws/**", "mise.toml", ".github/terragrunt-pipeline.yml"]
+    paths: ["aws/**"]
   push:
     branches: [main]
-    paths: ["aws/**", "mise.toml", ".github/terragrunt-pipeline.yml"]
-  workflow_dispatch:
-    inputs:
-      action:
-        type: choice
-        options: [plan, apply, destroy]
-        default: plan
-      units:
-        description: Unit paths (space or comma separated)
-        type: string
-        required: true
+    paths: ["aws/**"]
 
+# A newer push to a PR replaces its older run; runs on main queue one at a time and are never cancelled.
 concurrency:
   group: terragrunt-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
@@ -26,12 +17,9 @@ permissions:
   contents: read
   id-token: write
   pull-requests: write
-  actions: read
 
 jobs:
   terragrunt:
     uses: gauravkothiyal/dso-inf-terragrunt-pipeline/.github/workflows/terragrunt.yml@main
     with:
-      action: ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'auto' }}
-      units: ${{ inputs.units }}
-      runner: '["ubuntu-latest"]'
+      aws_account_id: "859751277609"
