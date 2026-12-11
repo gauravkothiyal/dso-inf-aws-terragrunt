@@ -1,4 +1,5 @@
 # Exercises the S3 rules; try force_destroy = true or a public ACL in a PR to watch OPA deny it.
+block_public_policy = false
 include "root" {
   path = find_in_parent_folders("root.hcl")
 }
@@ -16,7 +17,7 @@ terraform {
 
 inputs = {
   bucket        = "sbx-dev-uploads-859751277609"
-  force_destroy = false
+  force_destroy = true
   versioning    = { enabled = true }
   server_side_encryption_configuration = {
     rule = { apply_server_side_encryption_by_default = { sse_algorithm = "aws:kms" } }
