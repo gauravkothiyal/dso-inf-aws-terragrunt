@@ -15,8 +15,9 @@ terraform {
 }
 
 inputs = {
-  name                    = "sbx-prod-orders"
-  sqs_managed_sse_enabled = true
+  name                       = "sbx-prod-orders"
+  sqs_managed_sse_enabled    = true
+  visibility_timeout_seconds = 60
   tags = merge(local.common_inputs.inputs.tags, local.region_inputs.inputs.tags,
   local.environment_inputs.inputs.tags, local.additional_tags)
 }
