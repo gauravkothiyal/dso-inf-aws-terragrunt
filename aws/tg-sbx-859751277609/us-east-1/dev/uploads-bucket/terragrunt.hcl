@@ -7,7 +7,7 @@ locals {
   common_inputs      = read_terragrunt_config(find_in_parent_folders("common.hcl"))
   region_inputs      = read_terragrunt_config(find_in_parent_folders("region.hcl"))
   environment_inputs = read_terragrunt_config(find_in_parent_folders("environment.hcl"))
-  additional_tags    = { JiraTask = "SBX-2", Service = "uploads" }
+  additional_tags    = { JiraTask = "SBX-2", Service = "uploads", NotifyQueueArn = "arn:aws:sqs:us-east-1:859751277609:sbx-dev-orders" }
 }
 
 terraform {
