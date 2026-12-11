@@ -16,6 +16,7 @@ terraform {
 inputs = {
   name                    = "sbx-dev-orders"
   sqs_managed_sse_enabled = true
+  message_retention_seconds = 345600
   tags = merge(local.common_inputs.inputs.tags, local.region_inputs.inputs.tags,
   local.environment_inputs.inputs.tags, local.additional_tags)
 }
