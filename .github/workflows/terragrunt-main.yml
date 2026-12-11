@@ -1,0 +1,31 @@
+# Copy to .github/workflows/ in the infra repo. Merge to main: plan + claude review, then approval and apply.
+name: terragrunt main
+
+on:
+  push:
+    branches: [main]
+    paths: ["aws/**"]
+
+# Runs on main queue one at a time and are never cancelled.
+concurrency:
+  group: terragrunt-main
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  terragrunt:
+    uses: gauravkothiyal/dso-inf-terragrunt-pipeline/.github/workflows/terragrunt.yml@main
+    with:
+      aws_account_id: "859751277609"
+
+  # Skipped when the plan check failed (OPA deny) or nothing changes.
+  apply:
+    needs: terragrunt
+    if: needs.terragrunt.outputs.has_changes == 'true'
+    uses: gauravkothiyal/dso-inf-terragrunt-pipeline/.github/workflows/apply.yml@main
+    with:
+      aws_account_id: "859751277609"

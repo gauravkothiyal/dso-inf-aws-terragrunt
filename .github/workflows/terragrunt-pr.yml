@@ -1,0 +1,22 @@
+# Copy to .github/workflows/ in the infra repo. PR: plan + claude review, nothing else.
+name: terragrunt pr
+
+on:
+  pull_request:
+    paths: ["aws/**"]
+
+# A newer push to the PR replaces its older run.
+concurrency:
+  group: terragrunt-pr-${{ github.event.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  id-token: write
+  pull-requests: write
+
+jobs:
+  terragrunt:
+    uses: gauravkothiyal/dso-inf-terragrunt-pipeline/.github/workflows/terragrunt.yml@main
+    with:
+      aws_account_id: "859751277609"
