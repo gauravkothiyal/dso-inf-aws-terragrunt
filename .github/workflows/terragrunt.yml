@@ -17,14 +17,6 @@ on:
         description: Unit paths (space or comma separated)
         type: string
         required: true
-      chain_sha:
-        description: Set by the pipeline for the next wave of a deployed commit. Leave empty.
-        type: string
-        default: ""
-      chain_depth:
-        description: Set by the pipeline. Leave at 0.
-        type: string
-        default: "0"
 
 concurrency:
   group: terragrunt-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.number) || 'main' }}
@@ -34,7 +26,7 @@ permissions:
   contents: read
   id-token: write
   pull-requests: write
-  actions: write   # finalize starts the chained run for the next wave
+  actions: read
 
 jobs:
   terragrunt:
@@ -42,6 +34,4 @@ jobs:
     with:
       action: ${{ github.event_name == 'workflow_dispatch' && inputs.action || 'auto' }}
       units: ${{ inputs.units }}
-      chain_sha: ${{ inputs.chain_sha }}
-      chain_depth: ${{ inputs.chain_depth || '0' }}
       runner: '["ubuntu-latest"]'
