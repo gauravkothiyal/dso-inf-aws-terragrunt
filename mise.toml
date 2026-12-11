@@ -1,0 +1,8 @@
+[tools]
+terraform = "1.15.8"
+terragrunt = "1.1.2"
+sops = "3.13.3"
+
+[env]
+TG_PROVIDER_CACHE = "1"
+TG_DEPENDENCY_FETCH_OUTPUT_FROM_STATE = "true"
